@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'quiz.dart';
+import 'package:quiz_app/quiz.dart';
 
 void main() {
   runApp(Quiz());

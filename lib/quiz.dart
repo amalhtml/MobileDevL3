@@ -10,38 +10,37 @@ class Quiz extends StatefulWidget {
     return _QuizState();
   }
 }
+
 class _QuizState extends State<Quiz> {
-  var activeScreen= 'start-screen';
+  var activeScreen = 'start-screen';
 
-  void switchScreen(){
+  void switchScreen() {
     setState(() {
-    activeScreen='questions-screen';
-  });
+      activeScreen = 'questions-screen';
+    });
   }
-
 
   @override
   Widget build(BuildContext context) {
-    Widget currentScreen=StartScreen(switchScreen);
-    
-    if (activeScreen=='questions-screen'){
-      currentScreen=QuestionsScreen();
+    Widget currentScreen = StartScreen(switchScreen);
 
+    if (activeScreen == 'questions-screen') {
+      currentScreen = QuestionsScreen();
     }
-    return  MaterialApp(
+    return MaterialApp(
       home: Scaffold(
         body: Container(
           decoration: const BoxDecoration(
-            gradient:LinearGradient(
-              colors:[ Colors.pinkAccent, Color.fromARGB(255, 255, 192, 203)],
-              begin:Alignment.topCenter,
-              end:Alignment.bottomCenter,
-          ),
+            gradient: LinearGradient(
+              colors: [Colors.pinkAccent, Color.fromARGB(255, 255, 192, 203)],
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+            ),
           ),
 
           child: currentScreen,
         ),
-        ),
+      ),
     );
   }
 }
