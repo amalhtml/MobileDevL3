@@ -15,14 +15,14 @@ class AnswerButton extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: ElevatedButton(
-        onPressed: () {},
+        onPressed: onTap,
         style: ElevatedButton.styleFrom(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadiusGeometry.circular(12),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
         ),
-        child: const Text('answerText'),
+        child: Text(answerText),
       ),
     );
   }
